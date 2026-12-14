@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
-<title>Almanac · Chinese, Javanese and Indian calendars</title>
-<meta name="description" content="Free phone tools for Chinese, Javanese and Indian calendars: the 2027 Year Guide, Pananggalan Jawa and LifePath.">
+<title>Almanac · Chinese, Javanese, Indian and Western calendars</title>
+<meta name="description" content="Free phone tools for Chinese, Javanese, Indian and Western calendars: the 2027 Year Guide, Pananggalan Jawa, LifePath and the Western Horoscope &amp; Almanac.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Almanac · three calendars, one place">
-<meta property="og:description" content="Free phone tools for Chinese, Javanese and Indian calendars.">
+<meta property="og:title" content="Almanac · four calendars, one place">
+<meta property="og:description" content="Free phone tools for Chinese, Javanese, Indian and Western calendars.">
 <meta property="og:url" content="https://rekaamorra.github.io/almanac/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='46' rx='8' fill='%23fff' stroke='%23334' stroke-width='4'/%3E%3Crect x='6' y='10' width='52' height='13' rx='6' fill='%23b8282f'/%3E%3Ccircle cx='22' cy='39' r='5' fill='%238a5a3b'/%3E%3Ccircle cx='42' cy='39' r='5' fill='%230e7c86'/%3E%3C/svg%3E">
 <style>
 :root{--ink:#1d2430;--muted:#5d6878;--line:#e3e8ef;--bg:#ffffff;--soft:#f6f8fb;
- --cn:#b8282f;--cn-soft:#fbeeee;--jv:#8a5a3b;--jv-soft:#f7efe8;--in:#0e7c86;--in-soft:#e8f5f6}
+ --cn:#b8282f;--cn-soft:#fbeeee;--jv:#8a5a3b;--jv-soft:#f7efe8;--in:#0e7c86;--in-soft:#e8f5f6;--wt:#34348a;--wt-soft:#eeeffb}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","PingFang SC",sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:720px;margin:0 auto;padding:18px 18px 40px}
@@ -38,7 +38,7 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.15;margin:26px 0 8px;font-weight
 .open{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:10px;min-height:44px}
 .open:focus-visible,.alt:focus-visible,.langs button:focus-visible,.share:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
 .alt{color:var(--c);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
-.cn{--c:var(--cn);--s:var(--cn-soft)} .jv{--c:var(--jv);--s:var(--jv-soft)} .in{--c:var(--in);--s:var(--in-soft)}
+.cn{--c:var(--cn);--s:var(--cn-soft)} .jv{--c:var(--jv);--s:var(--jv-soft)} .in{--c:var(--in);--s:var(--in-soft)} .wt{--c:var(--wt);--s:var(--wt-soft)}
 .note{margin-top:26px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
 .note h3{margin:0 0 6px;font-size:14px;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
 .note p{margin:0 0 8px}.note p:last-child{margin:0}
@@ -63,8 +63,8 @@ footer{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
   </div>
  </div>
 
- <h1 data-t="h1">Three calendars, one place</h1>
- <p class="sub" data-t="sub">Free phone tools for the Chinese, Javanese and Indian calendars. Pick one to start.</p>
+ <h1 data-t="h1">Four calendars, one place</h1>
+ <p class="sub" data-t="sub">Free phone tools for the Chinese, Javanese, Indian and Western calendars. Pick one to start.</p>
 
  <div class="cards">
   <section class="card cn">
@@ -96,6 +96,15 @@ footer{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
     <div class="acts"><a class="open" href="indian/"><span data-t="open">Open</span> →</a></div>
    </div>
   </section>
+  <section class="card wt">
+   <div class="art" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 64 64"><circle cx="29" cy="35" r="18" fill="#34348a"/><circle cx="38" cy="28" r="15" fill="#eeeffb"/><path d="M46 12l2.2 6.3 6.3 2.2-6.3 2.2-2.2 6.3-2.2-6.3-6.3-2.2 6.3-2.2z" fill="#34348a"/></svg></div>
+   <div>
+    <h2 data-t="wt_t">Western Horoscope &amp; Almanac</h2>
+    <p data-t="wt_d">Your daily horoscope with a star rating, love match, a Moon calendar with rise and set times, your birth chart, garden days by the Moon, tarot and numerology.</p>
+    <div class="meta"><b data-t="lang">Languages:</b> English</div>
+    <div class="acts"><a class="open" href="western/"><span data-t="open">Open</span> →</a></div>
+   </div>
+  </section>
  </div>
 
  <div class="note">
@@ -108,38 +117,38 @@ footer{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const T={
-en:{brand:"Almanac",share:"Share",h1:"Three calendars, one place",sub:"Free phone tools for the Chinese, Javanese and Indian calendars. Pick one to start.",
+en:{brand:"Almanac",share:"Share",h1:"Four calendars, one place",sub:"Free phone tools for the Chinese, Javanese, Indian and Western calendars. Pick one to start.",
  cn_t:"2027 Year Guide · 丁未",cn_d:"Pick your birth year to see your 2027 in plain words: your zodiac outlook, what to do and what to watch out for, and a rating for every day.",cn_how:"How to read your result",
  jv_t:"Pananggalan Jawa",jv_d:"Javanese calendar: your weton and neptu, pasaran, wuku, good days for big plans, couple matching and slametan dates.",
- in_t:"LifePath · Indian calendar",in_d:"Hindu Panchang and horoscope, plus good dates for marriage, moving house, travel, a new business and more. Vastu and numerology are in there too.",
+ in_t:"LifePath · Indian calendar",wt_t:"Western Horoscope & Almanac",wt_d:"Your daily horoscope with a star rating, love match, a Moon calendar with rise and set times, your birth chart, garden days by the Moon, tarot and numerology.",in_d:"Hindu Panchang and horoscope, plus good dates for marriage, moving house, travel, a new business and more. Vastu and numerology are in there too.",
  lang:"Languages:",open:"Open",note_h:"Before you use them",
  note1:"For culture and reflection only. Each calendar follows a traditional way of counting, so a date may differ slightly from your local temple, kraton or almanac. None of this is religious, medical, financial or legal advice.",
  note2:"Everything runs on your phone. What you type is not sent to any server, in line with Malaysia’s PDPA 2010 and Indonesia’s UU PDP (Law No. 27 of 2022).",
- foot:"Free tools shared by Reka Amorra",copied:"Link copied",shareText:"Free Chinese, Javanese and Indian calendars on your phone.",title:"Almanac · Chinese, Javanese and Indian calendars"},
-ms:{brand:"Almanak",share:"Kongsi",h1:"Tiga kalendar, satu tempat",sub:"Alat percuma di telefon untuk kalendar Cina, Jawa dan India. Pilih satu untuk mula.",
+ foot:"Free tools shared by Reka Amorra",copied:"Link copied",shareText:"Free Chinese, Javanese, Indian and Western calendars on your phone.",title:"Almanac · Chinese, Javanese, Indian and Western calendars"},
+ms:{brand:"Almanak",share:"Kongsi",h1:"Empat kalendar, satu tempat",sub:"Alat percuma di telefon untuk kalendar Cina, Jawa, India dan Barat. Pilih satu untuk mula.",
  cn_t:"Panduan Tahun 2027 · 丁未",cn_d:"Pilih tahun lahir anda dan lihat 2027 anda dalam bahasa mudah: ramalan shio, apa yang patut dibuat, apa yang perlu dijaga, dan nilai untuk setiap hari.",cn_how:"Cara membaca keputusan anda",
  jv_t:"Pananggalan Jawa",jv_d:"Kalendar Jawa: weton dan neptu anda, pasaran, wuku, hari baik untuk urusan besar, padanan pasangan dan tarikh slametan.",
- in_t:"LifePath · Kalendar India",in_d:"Panchang Hindu dan horoskop, serta tarikh baik untuk kahwin, pindah rumah, melancong, buka bisnes dan banyak lagi. Ada juga Vastu dan numerologi.",
+ in_t:"LifePath · Kalendar India",wt_t:"Horoskop & Almanak Barat",wt_d:"Horoskop harian dengan bintang penilaian, padanan cinta, kalendar bulan berserta waktu terbit dan terbenam, carta kelahiran anda, hari baik berkebun ikut bulan, tarot dan numerologi.",in_d:"Panchang Hindu dan horoskop, serta tarikh baik untuk kahwin, pindah rumah, melancong, buka bisnes dan banyak lagi. Ada juga Vastu dan numerologi.",
  lang:"Bahasa:",open:"Buka",note_h:"Sebelum guna",
  note1:"Untuk budaya dan renungan sahaja. Setiap kalendar ikut cara kiraan tradisional, jadi tarikhnya mungkin berbeza sedikit dengan kalendar tokong, kraton atau almanak di tempat anda. Ini bukan nasihat agama, perubatan, kewangan atau undang-undang.",
  note2:"Semuanya berjalan di telefon anda. Apa yang anda taip tidak dihantar ke mana-mana pelayan, selaras dengan PDPA 2010 Malaysia dan UU PDP Indonesia (UU No. 27 Tahun 2022).",
- foot:"Alat percuma daripada Reka Amorra",copied:"Pautan disalin",shareText:"Kalendar Cina, Jawa dan India percuma di telefon anda.",title:"Almanak · kalendar Cina, Jawa dan India"},
-id:{brand:"Almanak",share:"Bagikan",h1:"Tiga kalender, satu tempat",sub:"Aplikasi gratis di HP untuk kalender Tionghoa, Jawa, dan India. Pilih salah satu untuk mulai.",
+ foot:"Alat percuma daripada Reka Amorra",copied:"Pautan disalin",shareText:"Kalendar Cina, Jawa, India dan Barat percuma di telefon anda.",title:"Almanak · kalendar Cina, Jawa, India dan Barat"},
+id:{brand:"Almanak",share:"Bagikan",h1:"Empat kalender, satu tempat",sub:"Aplikasi gratis di HP untuk kalender Tionghoa, Jawa, India, dan Barat. Pilih salah satu untuk mulai.",
  cn_t:"Panduan Tahun 2027 · 丁未",cn_d:"Pilih tahun lahirmu dan lihat 2027-mu dengan bahasa sederhana: ramalan shio, apa yang sebaiknya dilakukan, apa yang perlu diwaspadai, dan nilai untuk setiap hari.",cn_how:"Cara membaca hasilnya",
  jv_t:"Pananggalan Jawa",jv_d:"Kalender Jawa: weton dan neptu kamu, pasaran, wuku, hari baik untuk acara besar, kecocokan pasangan, dan tanggal selamatan.",
- in_t:"LifePath · Kalender India",in_d:"Panchang Hindu dan horoskop, plus hari baik untuk menikah, pindahan rumah, bepergian, buka usaha, dan lainnya. Ada juga Vastu dan numerologi.",
+ in_t:"LifePath · Kalender India",wt_t:"Horoskop & Almanak Barat",wt_d:"Horoskop harian lengkap dengan nilai bintang, kecocokan cinta, kalender bulan plus jam terbit dan terbenam, peta kelahiranmu, hari baik berkebun menurut bulan, tarot, dan numerologi.",in_d:"Panchang Hindu dan horoskop, plus hari baik untuk menikah, pindahan rumah, bepergian, buka usaha, dan lainnya. Ada juga Vastu dan numerologi.",
  lang:"Bahasa:",open:"Buka",note_h:"Sebelum dipakai",
  note1:"Hanya untuk budaya dan renungan. Tiap kalender mengikuti cara hitung tradisional, jadi tanggalnya bisa sedikit berbeda dengan kalender klenteng, keraton, atau primbon di tempatmu. Ini bukan nasihat agama, medis, keuangan, atau hukum.",
  note2:"Semuanya berjalan di HP kamu. Apa yang kamu ketik tidak dikirim ke server mana pun, sesuai PDPA 2010 Malaysia dan UU PDP Indonesia (UU No. 27 Tahun 2022).",
- foot:"Aplikasi gratis dari Reka Amorra",copied:"Tautan disalin",shareText:"Kalender Tionghoa, Jawa, dan India gratis di HP kamu.",title:"Almanak · kalender Tionghoa, Jawa, dan India"},
-zh:{brand:"历书",share:"分享",h1:"三种历法，一处查看",sub:"免费手机工具，涵盖中国、爪哇和印度历法。选一个开始吧。",
+ foot:"Aplikasi gratis dari Reka Amorra",copied:"Tautan disalin",shareText:"Kalender Tionghoa, Jawa, India, dan Barat gratis di HP kamu.",title:"Almanak · kalender Tionghoa, Jawa, India, dan Barat"},
+zh:{brand:"历书",share:"分享",h1:"四种历法，一处查看",sub:"免费手机工具，涵盖中国、爪哇、印度和西洋历法。选一个开始吧。",
  cn_t:"2027 年运指南 · 丁未",cn_d:"选择你的出生年份，用浅白的话看懂你的 2027：生肖运势、宜做什么、要注意什么，以及每一天的评分。",cn_how:"如何解读你的结果",
  jv_t:"爪哇历 Pananggalan Jawa",jv_d:"爪哇历法：你的 weton 与 neptu、五日周（pasaran）、wuku、办大事的吉日、伴侣合婚，以及 slametan 祭祀日期。",
- in_t:"LifePath · 印度历",in_d:"印度教历书（Panchang）与星盘，以及结婚、搬家、出行、开业等择吉日期，另有 Vastu 风水与数字命理。",
+ in_t:"LifePath · 印度历",wt_t:"西洋星座与天文历",wt_d:"每日星座运势与星级评分、爱情配对、附月出月落时间的月相历、你的出生星盘、依月相种植的好日子、塔罗牌与数字命理。",in_d:"印度教历书（Panchang）与星盘，以及结婚、搬家、出行、开业等择吉日期，另有 Vastu 风水与数字命理。",
  lang:"语言：",open:"打开",note_h:"使用前请注意",
  note1:"仅供文化参考与自我反思。各历法依照传统算法，日期可能与你当地的庙宇、宫廷或通书略有不同。内容不构成宗教、医疗、财务或法律建议。",
  note2:"所有计算都在你的手机上完成，你输入的内容不会发送到任何服务器，符合马来西亚《2010年个人资料保护法》（PDPA）及印尼《个人资料保护法》（UU PDP，2022年第27号）。",
- foot:"Reka Amorra 免费分享",copied:"链接已复制",shareText:"手机上免费查看中国、爪哇和印度历法。",title:"历书 · 中国、爪哇和印度历法"}};
+ foot:"Reka Amorra 免费分享",copied:"链接已复制",shareText:"手机上免费查看中国、爪哇、印度和西洋历法。",title:"历书 · 中国、爪哇、印度和西洋历法"}};
 const HTML_LANG={en:"en",ms:"ms",id:"id",zh:"zh-Hans"};
 let L="en";
 try{const s=localStorage.getItem("almanac.lang");if(s&&T[s])L=s;else{const n=(navigator.language||"").toLowerCase();if(n.startsWith("ms"))L="ms";else if(n.startsWith("id"))L="id";else if(n.startsWith("zh"))L="zh"}}catch(e){}
