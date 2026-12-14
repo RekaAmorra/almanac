@@ -103,7 +103,417 @@ a.btn{text-decoration:none}a.btn:not(.soft):not(.ghost){color:var(--brand-ink)}
 #bk{position:fixed;left:0;right:0;bottom:calc(3.9rem + env(safe-area-inset-bottom));z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;justify-content:center;background:#fff8e1;border-top:1px solid #f0d98a;border-bottom:1px solid #f0d98a;padding:.55rem .8rem;font-size:.88rem;color:#4a3b00}
 #bk[hidden]{display:none}#bk .btn{min-height:40px;padding:.3rem .8rem}
 body{padding-bottom:7.5rem}
-</style></head><body>
+</style><script>/* KeepSafe settings: what this app saves and where it lives */
+window.KEEPSAFE_CONFIG={id:"lifepath",name:"LifePath",url:"https://rekaamorra.github.io/almanac/indian/",keys:["lifepath.v1"],file:"lifepath",accent:"#0e7c86",tipBottom:80,
+what:{en:"your profiles, saved dates, places and settings",ms:"profil, tarikh yang disimpan, tempat dan tetapan anda",id:"profil, tanggal tersimpan, tempat, dan pengaturanmu",zh:"你的个人资料、保存的日期、地点和设置"},
+worth:function(d){var s=JSON.parse(d["lifepath.v1"]||"{}");return ((s.profiles||[]).length+(s.saved||[]).length+(s.places||[]).length)>0}};</script>
+<script>
+/* KeepSafe: back up and restore what an app keeps on this phone.
+   Free tools by Reka Amorra. Everything stays with the user: the backup goes
+   only where they choose to send it (their own email, chat or Drive).
+   Set window.KEEPSAFE_CONFIG before this script. */
+(function(){
+"use strict";
+var C = window.KEEPSAFE_CONFIG;
+if(!C || window.KeepSafe) return;
+
+var T = {
+ en:{btn:"Back up / restore",
+  title:"Keep your saved details safe",
+  intro:"Your details are saved only on this phone. If the phone is reset, the browser is cleared or you change phones, they are gone. Email yourself a backup now and you can bring everything back later.",
+  inBackup:"This backup has {what}.",
+  nothing:"Nothing is saved yet. The email still gives you the app link, so you can find it again.",
+  email:"Email me a backup", share:"Share another way", copy:"Copy backup",
+  file:"Save backup file",
+  fileHelp:"Your backup is too big for an email body, so it is saved as a file. Send it to your own email, or keep it in Google Drive.",
+  last:"Last backup: {date}", never:"No backup yet.",
+  restoreH:"Bring back a backup",
+  restoreTxt:"New phone or after a reset: open the app link from your backup email, then paste the whole email here, or choose the backup file.",
+  paste:"Paste your backup email here", choose:"Choose backup file", restore:"Restore", close:"Close",
+  subj:"My {app} backup ({date})",
+  body:"Backup of my {app}, made on {date}.\n\nOpen the app: {url}\n\nTo bring it back on a new phone or after a reset: open the link above, tap \"Back up / restore\", then paste this whole email.\n\n{code}\n",
+  fileBody:"Backup of my {app}, made on {date}.\nOpen the app: {url}\nTo bring it back: open the link, tap \"Back up / restore\", then choose this file.",
+  copied:"Backup copied. Paste it into an email to yourself.",
+  sent:"Check that the email reaches you. Keep it.",
+  bad:"This doesn't look like a backup from this app. Paste the whole email, including the line that starts with KEEPSAFE.",
+  other:"This backup belongs to another app ({app}). Open that app to restore it.",
+  ask:"Bring back the backup from {date}? It replaces what is saved on this phone now.",
+  askMerge:"Bring back the backup from {date}? Saved items in the backup are added to the ones on this phone.",
+  done:"Done. Your details are back. Reloading…",
+  fail:"Couldn't restore. The phone's storage may be full.",
+  tip:"A phone reset wipes what you saved here. Email yourself a backup.", tipBtn:"Back up", later:"Later"},
+ ms:{btn:"Sandaran / pulihkan",
+  title:"Simpan butiran anda dengan selamat",
+  intro:"Butiran anda disimpan pada telefon ini sahaja. Jika telefon di-reset, pelayar dikosongkan atau anda bertukar telefon, semuanya hilang. E-melkan sandaran kepada diri sendiri sekarang supaya semuanya boleh dipulihkan kemudian.",
+  inBackup:"Sandaran ini mengandungi {what}.",
+  nothing:"Belum ada apa-apa yang disimpan. E-mel itu tetap memberi anda pautan aplikasi supaya mudah dicari semula.",
+  email:"E-melkan sandaran kepada saya", share:"Kongsi cara lain", copy:"Salin sandaran",
+  file:"Simpan fail sandaran",
+  fileHelp:"Sandaran anda terlalu besar untuk isi e-mel, jadi ia disimpan sebagai fail. Hantar ke e-mel sendiri atau simpan di Google Drive.",
+  last:"Sandaran terakhir: {date}", never:"Belum ada sandaran.",
+  restoreH:"Pulihkan sandaran",
+  restoreTxt:"Telefon baharu atau selepas reset: buka pautan aplikasi dalam e-mel sandaran, kemudian tampal seluruh e-mel di sini, atau pilih fail sandaran.",
+  paste:"Tampal e-mel sandaran anda di sini", choose:"Pilih fail sandaran", restore:"Pulihkan", close:"Tutup",
+  subj:"Sandaran {app} saya ({date})",
+  body:"Sandaran {app} saya, dibuat pada {date}.\n\nBuka aplikasi: {url}\n\nUntuk memulihkan pada telefon baharu atau selepas reset: buka pautan di atas, tekan \"Sandaran / pulihkan\", kemudian tampal seluruh e-mel ini.\n\n{code}\n",
+  fileBody:"Sandaran {app} saya, dibuat pada {date}.\nBuka aplikasi: {url}\nUntuk memulihkan: buka pautan, tekan \"Sandaran / pulihkan\", kemudian pilih fail ini.",
+  copied:"Sandaran disalin. Tampalkan ke dalam e-mel kepada diri sendiri.",
+  sent:"Pastikan e-mel itu sampai kepada anda. Simpan baik-baik.",
+  bad:"Ini bukan sandaran daripada aplikasi ini. Tampal seluruh e-mel, termasuk baris yang bermula dengan KEEPSAFE.",
+  other:"Sandaran ini milik aplikasi lain ({app}). Buka aplikasi itu untuk memulihkannya.",
+  ask:"Pulihkan sandaran bertarikh {date}? Ia akan menggantikan apa yang disimpan pada telefon ini sekarang.",
+  askMerge:"Pulihkan sandaran bertarikh {date}? Item dalam sandaran akan ditambah kepada yang sedia ada pada telefon ini.",
+  done:"Siap. Butiran anda sudah kembali. Memuat semula…",
+  fail:"Tidak dapat dipulihkan. Storan telefon mungkin sudah penuh.",
+  tip:"Reset telefon akan memadam apa yang anda simpan di sini. E-melkan sandaran kepada diri sendiri.", tipBtn:"Sandaran", later:"Nanti"},
+ id:{btn:"Cadangkan / pulihkan",
+  title:"Amankan data yang tersimpan",
+  intro:"Datamu hanya tersimpan di HP ini. Kalau HP di-reset, browser dibersihkan, atau ganti HP, semuanya hilang. Kirim cadangan ke email sendiri sekarang, supaya nanti bisa dikembalikan.",
+  inBackup:"Cadangan ini berisi {what}.",
+  nothing:"Belum ada yang tersimpan. Email itu tetap memberimu tautan aplikasi supaya gampang dicari lagi.",
+  email:"Kirim cadangan ke email saya", share:"Bagikan cara lain", copy:"Salin cadangan",
+  file:"Simpan file cadangan",
+  fileHelp:"Cadanganmu terlalu besar untuk isi email, jadi disimpan sebagai file. Kirim ke email sendiri atau simpan di Google Drive.",
+  last:"Cadangan terakhir: {date}", never:"Belum ada cadangan.",
+  restoreH:"Kembalikan cadangan",
+  restoreTxt:"HP baru atau setelah reset: buka tautan aplikasi dari email cadangan, lalu tempel seluruh email di sini, atau pilih file cadangan.",
+  paste:"Tempel email cadanganmu di sini", choose:"Pilih file cadangan", restore:"Pulihkan", close:"Tutup",
+  subj:"Cadangan {app} saya ({date})",
+  body:"Cadangan {app} saya, dibuat pada {date}.\n\nBuka aplikasi: {url}\n\nUntuk memulihkan di HP baru atau setelah reset: buka tautan di atas, ketuk \"Cadangkan / pulihkan\", lalu tempel seluruh email ini.\n\n{code}\n",
+  fileBody:"Cadangan {app} saya, dibuat pada {date}.\nBuka aplikasi: {url}\nUntuk memulihkan: buka tautan, ketuk \"Cadangkan / pulihkan\", lalu pilih file ini.",
+  copied:"Cadangan disalin. Tempel ke email untuk dirimu sendiri.",
+  sent:"Pastikan emailnya sampai. Simpan baik-baik.",
+  bad:"Ini bukan cadangan dari aplikasi ini. Tempel seluruh email, termasuk baris yang diawali KEEPSAFE.",
+  other:"Cadangan ini milik aplikasi lain ({app}). Buka aplikasi itu untuk memulihkannya.",
+  ask:"Pulihkan cadangan tanggal {date}? Ini akan menggantikan data yang tersimpan di HP ini sekarang.",
+  askMerge:"Pulihkan cadangan tanggal {date}? Isi cadangan akan ditambahkan ke data yang ada di HP ini.",
+  done:"Beres. Datamu sudah kembali. Memuat ulang…",
+  fail:"Gagal memulihkan. Penyimpanan HP mungkin penuh.",
+  tip:"Reset HP akan menghapus data yang kamu simpan di sini. Kirim cadangan ke email sendiri.", tipBtn:"Cadangkan", later:"Nanti"},
+ ja:{btn:"バックアップ / 復元",
+  title:"保存した内容を守る",
+  intro:"保存した内容はこのスマホの中だけにあります。スマホの初期化、ブラウザのデータ消去、機種変更をすると消えてしまいます。今のうちに自分宛てにバックアップをメールしておけば、あとで元に戻せます。",
+  inBackup:"このバックアップには{what}が入っています。",
+  nothing:"まだ何も保存されていません。メールにはアプリのリンクが入るので、あとで見つけやすくなります。",
+  email:"バックアップを自分にメール", share:"ほかの方法で共有", copy:"バックアップをコピー",
+  file:"バックアップファイルを保存",
+  fileHelp:"バックアップが大きくメール本文に入りきらないため、ファイルで保存します。自分宛てにメールするか、Google ドライブに保存してください。",
+  last:"前回のバックアップ：{date}", never:"まだバックアップがありません。",
+  restoreH:"バックアップから戻す",
+  restoreTxt:"新しいスマホや初期化のあと：バックアップメールのリンクからアプリを開き、メール全体をここに貼り付けるか、バックアップファイルを選んでください。",
+  paste:"バックアップのメールをここに貼り付け", choose:"バックアップファイルを選ぶ", restore:"復元する", close:"閉じる",
+  subj:"{app}のバックアップ（{date}）",
+  body:"{app}のバックアップです（{date}作成）。\n\nアプリを開く：{url}\n\n新しいスマホや初期化のあとに戻すには：上のリンクを開き、「バックアップ / 復元」をタップして、このメール全体を貼り付けてください。\n\n{code}\n",
+  fileBody:"{app}のバックアップです（{date}作成）。\nアプリを開く：{url}\n戻し方：リンクを開き、「バックアップ / 復元」をタップして、このファイルを選んでください。",
+  copied:"コピーしました。自分宛てのメールに貼り付けてください。",
+  sent:"メールが届いたか確認して、大切に保管してください。",
+  bad:"このアプリのバックアップではないようです。KEEPSAFE で始まる行を含め、メール全体を貼り付けてください。",
+  other:"これは別のアプリ（{app}）のバックアップです。そのアプリで復元してください。",
+  ask:"{date}のバックアップを復元しますか？このスマホに今保存されている内容は置き換わります。",
+  askMerge:"{date}のバックアップを復元しますか？バックアップの内容はこのスマホの内容に追加されます。",
+  done:"完了しました。内容が戻りました。再読み込みします…",
+  fail:"復元できませんでした。スマホの空き容量が足りない可能性があります。",
+  tip:"スマホを初期化すると、ここに保存した内容は消えます。自分宛てにバックアップをメールしておきましょう。", tipBtn:"バックアップ", later:"あとで"},
+ zh:{btn:"备份 / 恢复",
+  title:"保护好你保存的资料",
+  intro:"你的资料只保存在这部手机上。手机重置、浏览器数据被清除或换手机时，资料就没了。现在把备份发到自己的邮箱，以后就能全部找回。",
+  inBackup:"这份备份包括{what}。",
+  nothing:"目前还没有保存任何资料。邮件里仍会附上应用链接，方便以后再找到。",
+  email:"把备份发到我的邮箱", share:"用其他方式分享", copy:"复制备份",
+  file:"保存备份文件",
+  fileHelp:"备份太大，放不进邮件正文，所以存成文件。把它发到自己的邮箱，或存到 Google Drive。",
+  last:"上次备份：{date}", never:"还没有备份。",
+  restoreH:"找回备份",
+  restoreTxt:"换了新手机或重置后：从备份邮件打开应用链接，把整封邮件贴在这里，或选择备份文件。",
+  paste:"把备份邮件贴在这里", choose:"选择备份文件", restore:"恢复", close:"关闭",
+  subj:"我的{app}备份（{date}）",
+  body:"这是我的{app}备份，制作于{date}。\n\n打开应用：{url}\n\n在新手机上或重置后找回：打开上面的链接，点“备份 / 恢复”，然后把整封邮件贴进去。\n\n{code}\n",
+  fileBody:"这是我的{app}备份，制作于{date}。\n打开应用：{url}\n找回方法：打开链接，点“备份 / 恢复”，然后选择这个文件。",
+  copied:"备份已复制。请贴到发给自己的邮件里。",
+  sent:"请确认邮件已收到，并好好保存。",
+  bad:"这不是本应用的备份。请贴上整封邮件，包括以 KEEPSAFE 开头的那一行。",
+  other:"这份备份属于另一个应用（{app}）。请在那个应用里恢复。",
+  ask:"要恢复 {date} 的备份吗？它会替换这部手机上现在保存的资料。",
+  askMerge:"要恢复 {date} 的备份吗？备份里的项目会加到这部手机现有的资料里。",
+  done:"完成，资料已找回。正在重新载入…",
+  fail:"无法恢复，手机储存空间可能已满。",
+  tip:"手机重置会清除你在这里保存的资料。把备份发到自己的邮箱吧。", tipBtn:"备份", later:"稍后"}
+};
+
+var PFX = "keepsafe." + C.id + ".";
+function lang(){
+  var l = "";
+  try{ l = C.lang ? C.lang() : document.documentElement.lang; }catch(e){}
+  l = String(l || "en").toLowerCase();
+  if(l.indexOf("zh") === 0) return "zh";
+  if(l.indexOf("ja") === 0) return "ja";
+  if(l === "ms" || l === "bm" || l.indexOf("ms-") === 0) return "ms";
+  if(l === "id" || l === "jv" || l.indexOf("id-") === 0) return "id";
+  return "en";
+}
+function tr(k, v){
+  var s = (T[lang()] || T.en)[k]; if(s == null) s = T.en[k];
+  return String(s).replace(/\{(\w+)\}/g, function(_, n){ return v && v[n] != null ? v[n] : ""; });
+}
+function what(){ var w = C.what || {}; return w[lang()] || w.en || ""; }
+function appName(){ var n = C.name || {}; return typeof n === "string" ? n : (n[lang()] || n.en || ""); }
+function fmtDate(t){
+  try{ return new Date(t).toLocaleDateString({en:"en-GB", ms:"ms-MY", id:"id-ID", zh:"zh-CN", ja:"ja-JP"}[lang()], {day:"numeric", month:"short", year:"numeric"}); }
+  catch(e){ return new Date(t).toDateString(); }
+}
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+/* ---- what this app keeps ---- */
+function inScope(k){
+  if(!k || k.indexOf("keepsafe.") === 0) return false;
+  if((C.keys || []).indexOf(k) >= 0) return true;
+  return (C.prefixes || []).some(function(p){ return k.indexOf(p) === 0; });
+}
+function collect(){
+  var d = {}, n = 0;
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(inScope(k)){ d[k] = localStorage.getItem(k); n++; }
+    }
+  }catch(e){}
+  return {data: d, count: n};
+}
+function hasData(){
+  var c = collect(); if(!c.count) return false;
+  if(C.worth){ try{ return !!C.worth(c.data); }catch(e){ return false; } }
+  var total = 0; for(var k in c.data) total += (c.data[k] || "").length;
+  return total >= (C.minTip || 20);
+}
+
+/* ---- encoding: UTF-8 JSON in base64url, with clear start and end marks ---- */
+function toB64(str){
+  var bytes = new TextEncoder().encode(str), bin = "", step = 0x8000;
+  for(var i = 0; i < bytes.length; i += step) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function fromB64(s){
+  s = s.replace(/-/g, "+").replace(/_/g, "/"); while(s.length % 4) s += "=";
+  var bin = atob(s), bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function makeCode(){
+  var c = collect(), now = Date.now();
+  var json = JSON.stringify({a: C.id, t: now, d: c.data});
+  return {code: "KEEPSAFE1:" + C.id + ":" + toB64(json) + ":END", count: c.count, t: now};
+}
+function readCode(text){
+  var flat = String(text || "").replace(/\s+/g, "");
+  var m = flat.match(/KEEPSAFE1:([A-Za-z0-9-]+):([A-Za-z0-9_-]+):END/);
+  if(!m) return {err: "bad"};
+  if(m[1] !== C.id) return {err: "other", app: m[1]};
+  var o; try{ o = JSON.parse(fromB64(m[2])); }catch(e){ return {err: "bad"}; }
+  if(!o || typeof o.d !== "object") return {err: "bad"};
+  return {obj: o};
+}
+
+/* ---- restore ---- */
+function apply(o){
+  var merge = C.merge || {}, k, i;
+  var keep = {};
+  for(k in merge) keep[k] = lsGet(k);
+  var drop = [];
+  try{ for(i = 0; i < localStorage.length; i++){ k = localStorage.key(i); if(inScope(k)) drop.push(k); } }catch(e){}
+  drop.forEach(function(x){ if(!merge[x]) lsDel(x); });
+  for(k in o.d){
+    if(!inScope(k)) continue;
+    var v = o.d[k];
+    if(merge[k] && keep[k]){
+      try{
+        var m = merge[k], a = JSON.parse(keep[k]) || [], b = JSON.parse(v) || [], seen = {}, out = [];
+        a.concat(b).forEach(function(x){ var id = x && x[m.id]; if(id == null || seen[id]) return; seen[id] = 1; out.push(x); });
+        if(m.sort) out.sort(function(x, y){ return (y[m.sort] || 0) - (x[m.sort] || 0); });
+        if(m.max) out = out.slice(0, m.max);
+        v = JSON.stringify(out);
+      }catch(e){}
+    }
+    if(!lsSet(k, v)) return false;
+  }
+  lsSet(PFX + "restored", String(Date.now()));
+  return true;
+}
+
+/* ---- UI ---- */
+var css = ".ks-bg{position:fixed;inset:0;background:rgba(20,24,40,.45);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center}"
+ + "@media(min-width:640px){.ks-bg{align-items:center}}"
+ + ".ks{background:#fff;color:#1d2230;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.18);font:inherit;font-size:16px;line-height:1.5;text-align:left}"
+ + "@media(min-width:640px){.ks{border-radius:20px}}"
+ + ".ks h2{margin:0 0 8px;font-size:20px;line-height:1.3;color:#1d2230}.ks h3{margin:18px 0 6px;font-size:16px;color:#1d2230}"
+ + ".ks p{margin:6px 0;color:#3b4252}.ks .ks-muted{color:#6b7280;font-size:14px}"
+ + ".ks .ks-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}"
+ + ".ks button,.ks label.ks-b{font:inherit;font-size:15px;font-weight:600;border-radius:12px;padding:11px 14px;border:1px solid #d6dae3;background:#f5f6f9;color:#1d2230;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center}"
+ + ".ks .ks-p{background:var(--ks-accent);border-color:var(--ks-accent);color:#fff;flex:1 1 100%}"
+ + ".ks textarea{width:100%;box-sizing:border-box;min-height:84px;border:1px solid #d6dae3;border-radius:12px;padding:10px;font:inherit;font-size:14px;margin-top:8px}"
+ + ".ks .ks-x{position:absolute;right:0;top:0;border:0;background:none;font-size:26px;line-height:1;padding:6px 10px;min-height:0;color:#6b7280}"
+ + ".ks .ks-msg{min-height:1.4em;font-size:14px;color:var(--ks-accent);font-weight:600}"
+ + ".ks input[type=file]{position:absolute;width:1px;height:1px;opacity:0}"
+ + ".ks hr{border:0;border-top:1px solid #e6e8ee;margin:16px 0 4px}"
+ + ".ks-tip{position:fixed;left:12px;right:12px;bottom:calc(var(--ks-bottom) + env(safe-area-inset-bottom));z-index:2147482000;max-width:520px;margin:0 auto;background:#fff;color:#1d2230;border:1px solid #e2e5ec;border-left:5px solid var(--ks-accent);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.16);padding:10px 12px;display:flex;gap:8px;align-items:center;font:inherit;font-size:14px;line-height:1.4}"
+ + ".ks-tip span{flex:1}.ks-tip button{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:8px 10px;border:1px solid #d6dae3;background:#f5f6f9;color:#1d2230;cursor:pointer;min-height:40px}"
+ + ".ks-tip .ks-p{background:var(--ks-accent);border-color:var(--ks-accent);color:#fff}"
+ + ".ks-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}";
+
+function el(tag, attrs, html){
+  var e = document.createElement(tag);
+  for(var k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if(html != null) e.innerHTML = html;
+  return e;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+var bg = null;
+function close(){ if(bg){ bg.remove(); bg = null; document.removeEventListener("keydown", onKey); } }
+function onKey(e){ if(e.key === "Escape") close(); }
+function say(m){ var x = bg && bg.querySelector(".ks-msg"); if(x) x.textContent = m; }
+function markDone(t){ lsSet(PFX + "last", String(t || Date.now())); var x = bg && bg.querySelector("[data-ks-last]"); if(x) x.textContent = tr("last", {date: fmtDate(Date.now())}); hideTip(); }
+
+function open(){
+  close();
+  var c = collect(), last = +lsGet(PFX + "last") || 0;
+  var pack = makeCode(), date = fmtDate(pack.t), name = appName();
+  var body = tr("body", {app: name, date: date, url: C.url, code: pack.code});
+  var subj = tr("subj", {app: name, date: date});
+  var mail = "mailto:?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body.replace(/\n/g, "\r\n"));
+  var big = mail.length > (C.mailMax || 1800);
+  bg = el("div", {"class": "ks-bg"});
+  bg.style.setProperty("--ks-accent", C.accent || "#34348a");
+  var box = el("div", {"class": "ks", role: "dialog", "aria-modal": "true", "aria-label": tr("title")});
+  box.style.position = "relative";
+  box.innerHTML =
+    "<button type='button' class='ks-x' data-ks='close' aria-label='" + esc(tr("close")) + "'>×</button>"
+    + "<h2>" + esc(tr("title")) + "</h2>"
+    + "<p>" + esc(tr("intro")) + "</p>"
+    + "<p class='ks-muted'>" + esc(c.count ? tr("inBackup", {what: what()}) : tr("nothing")) + "</p>"
+    + (big
+       ? "<div class='ks-row'><button type='button' class='ks-p' data-ks='file'>" + esc(tr("file")) + "</button></div><p class='ks-muted'>" + esc(tr("fileHelp")) + "</p>"
+       : "<div class='ks-row'><button type='button' class='ks-p' data-ks='mail'>" + esc(tr("email")) + "</button>"
+         + (navigator.share ? "<button type='button' data-ks='share'>" + esc(tr("share")) + "</button>" : "")
+         + "<button type='button' data-ks='copy'>" + esc(tr("copy")) + "</button></div>")
+    + "<p class='ks-muted' data-ks-last>" + esc(last ? tr("last", {date: fmtDate(last)}) : tr("never")) + "</p>"
+    + "<p class='ks-msg' aria-live='polite'></p>"
+    + "<hr><h3>" + esc(tr("restoreH")) + "</h3>"
+    + "<p class='ks-muted'>" + esc(tr("restoreTxt")) + "</p>"
+    + "<textarea data-ks-in aria-label='" + esc(tr("paste")) + "' placeholder='" + esc(tr("paste")) + "'></textarea>"
+    + "<div class='ks-row'><button type='button' data-ks='restore'>" + esc(tr("restore")) + "</button>"
+    + "<label class='ks-b'><input type='file' accept='.txt,text/plain' data-ks-file>" + esc(tr("choose")) + "</label></div>";
+  bg.appendChild(box);
+  document.body.appendChild(bg);
+  document.addEventListener("keydown", onKey);
+  bg.addEventListener("click", function(e){
+    if(e.target === bg){ close(); return; }
+    var b = e.target.closest("[data-ks]"); if(!b) return;
+    var act = b.getAttribute("data-ks");
+    if(act === "close") close();
+    else if(act === "mail"){ var a = el("a", {href: mail}); document.body.appendChild(a); a.click(); a.remove(); markDone(pack.t); say(tr("sent")); }
+    else if(act === "share"){ navigator.share({title: subj, text: body}).then(function(){ markDone(pack.t); say(tr("sent")); }).catch(function(){}); }
+    else if(act === "copy"){ copy(body).then(function(ok){ if(ok){ markDone(pack.t); say(tr("copied")); } }); }
+    else if(act === "file") saveFile(pack, subj, name, date);
+    else if(act === "restore") tryRestore(box.querySelector("[data-ks-in]").value);
+  });
+  box.querySelector("[data-ks-file]").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0]; if(!f) return;
+    var r = new FileReader(); r.onload = function(){ tryRestore(String(r.result || "")); }; r.readAsText(f);
+  });
+  var first = box.querySelector(".ks-p"); if(first) first.focus();
+}
+function copy(text){
+  if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  var t = el("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
+  var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} t.remove(); return ok;
+}
+function saveFile(pack, subj, name, date){
+  var text = tr("fileBody", {app: name, date: date, url: C.url}) + "\n\n" + pack.code + "\n";
+  var d = new Date(pack.t), stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  var fname = (C.file || C.id) + "-backup-" + stamp + ".txt";
+  var file; try{ file = new File([text], fname, {type: "text/plain"}); }catch(e){ file = null; }
+  if(file && navigator.canShare && navigator.canShare({files: [file]})){
+    navigator.share({files: [file], title: subj, text: subj}).then(function(){ markDone(pack.t); say(tr("sent")); }).catch(function(){});
+    return;
+  }
+  var url = URL.createObjectURL(new Blob([text], {type: "text/plain"}));
+  var a = el("a", {href: url, download: fname}); document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  markDone(pack.t); say(tr("sent"));
+}
+function tryRestore(text){
+  var r = readCode(text);
+  if(r.err === "other"){ say(tr("other", {app: r.app})); return; }
+  if(r.err){ say(tr("bad")); return; }
+  var q = tr(C.merge ? "askMerge" : "ask", {date: fmtDate(r.obj.t)});
+  if(!window.confirm(q)) return;
+  if(!apply(r.obj)){ say(tr("fail")); return; }
+  say(tr("done"));
+  setTimeout(function(){ location.reload(); }, 900);
+}
+
+/* ---- gentle reminder, only when something worth keeping is saved ---- */
+var tipEl = null;
+function hideTip(){ if(tipEl){ tipEl.remove(); tipEl = null; } }
+function maybeTip(){
+  if(C.tip === false) return;
+  var visits = (+lsGet(PFX + "visits") || 0) + 1; lsSet(PFX + "visits", String(visits));
+  if(visits < 2 || !hasData()) return;
+  var now = Date.now(), DAY = 864e5;
+  var last = +lsGet(PFX + "last") || 0, shown = +lsGet(PFX + "tip") || 0;
+  if(last && now - last < 90 * DAY) return;
+  if(shown && now - shown < 21 * DAY) return;
+  setTimeout(function(){
+    if(bg || tipEl) return;
+    lsSet(PFX + "tip", String(Date.now()));
+    tipEl = el("div", {"class": "ks-tip", role: "status"});
+    tipEl.style.setProperty("--ks-accent", C.accent || "#34348a");
+    if(C.tipTop != null){ tipEl.style.bottom = "auto"; tipEl.style.top = "calc(" + C.tipTop + "px + env(safe-area-inset-top))"; }
+    else tipEl.style.setProperty("--ks-bottom", (C.tipBottom != null ? C.tipBottom : 16) + "px");
+    tipEl.innerHTML = "<span>" + esc(tr("tip")) + "</span><button type='button' class='ks-p' data-t='go'>" + esc(tr("tipBtn")) + "</button><button type='button' data-t='later'>" + esc(tr("later")) + "</button>";
+    tipEl.addEventListener("click", function(e){
+      var b = e.target.closest("[data-t]"); if(!b) return;
+      hideTip(); if(b.getAttribute("data-t") === "go") open();
+    });
+    document.body.appendChild(tipEl);
+  }, C.tipDelay || 6000);
+}
+
+/* ---- buttons: any element with data-keepsafe opens the dialog ---- */
+function label(){ return tr("btn"); }
+function fill(){
+  var list = document.querySelectorAll("[data-keepsafe]");
+  for(var i = 0; i < list.length; i++){
+    var b = list[i];
+    if(!b.textContent.trim() || b.hasAttribute("data-ks-auto")){ b.setAttribute("data-ks-auto", ""); if(b.textContent !== label()) b.textContent = label(); }
+  }
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("[data-keepsafe]");
+  if(!b) return;
+  e.preventDefault(); open();
+}, true);
+
+function init(){
+  var st = el("style", {}, css); (document.head || document.documentElement).appendChild(st);
+  fill();
+  var busy = false;
+  new MutationObserver(function(){ if(busy) return; busy = true; requestAnimationFrame(function(){ fill(); busy = false; }); })
+    .observe(document.body, {childList: true, subtree: true});
+  new MutationObserver(fill).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
+  maybeTip();
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
+})();
+</script>
+</head><body>
 <div id="app"><p style="padding:1.5rem;font-family:sans-serif">Loading LifePath. If nothing appears or buttons do nothing, open this file in Chrome or Safari, not in a preview.</p></div><nav class="nav" id="nav" aria-label="Main"></nav><div id="bk" hidden role="status"></div>
 <datalist id="cities"></datalist>
 <div id="modal" role="dialog" aria-modal="true"><div class="sheet"></div></div><div id="toast" role="status"></div>
@@ -440,7 +850,7 @@ const upsell=(title,sub,flag,inner)=>ST_flag(flag)?'<div class="upsell"><h3>'+ti
 const ST_flag=p=>!!getp(p);
 const styleBar=()=>'<div class="seg" role="group" aria-label="Reading style">'+[['short','Short'],['balanced','Balanced'],['detailed','Detailed']].map(o=>'<button class="'+(S.settings.style===o[0]?'on':'')+'" data-act="style" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
 const saveBar=(key,extra)=>'<div class="row" style="margin:.8rem 0"><button class="btn soft grow" data-act="savereading" data-k="'+key+'">\u{1F516} Save this reading</button>'+(extra||'')+'</div>';
-const foot=()=>'<div class="foot"><p>For guidance and reflection only. <a data-act="modal" data-m="disclaimer">Tap for full disclaimer.</a></p><p><a data-go="privacy">Privacy</a><a data-act="modal" data-m="terms">Terms</a><a data-act="modal" data-m="disclaimer">Disclaimer</a><a data-go="support">Support</a></p></div>';
+const foot=()=>'<div class="foot"><p>For guidance and reflection only. <a data-act="modal" data-m="disclaimer">Tap for full disclaimer.</a></p><p><a data-go="privacy">Privacy</a><a data-act="modal" data-m="terms">Terms</a><a data-act="modal" data-m="disclaimer">Disclaimer</a><a data-go="support">Support</a><a href="#" data-keepsafe></a></p></div>';
 const top=(title,back)=>'<div class="top">'+(back?'<button class="back" data-go="home" aria-label="Back to home">←</button>':'')+'<div class="brand">'+(title||'Life<i>Path</i>')+'</div></div>';
 const sig=()=>'<p class="hint">Calculated for '+esc(loc().name)+'. Times and dates can differ by a day in other places.</p>';
 /* ----- people ----- */
@@ -714,7 +1124,7 @@ function profForm(){const f=ST.pf;return '<h2 style="margin-top:0">'+(f.id?'Edit
 const sw=(l,k,d)=>'<label class="sw"><span>'+l+(d?'<br><small class="muted">'+d+'</small>':'')+'</span><input type="checkbox" data-b="set.notif.'+k+'"'+(S.settings.notif[k]?' checked':'')+'></label>';
 function vSettings(){const s=S.settings;
  const grp=(t,path,opts,cur,note)=>'<h3>'+t+'</h3><div class="chips">'+opts.map(o=>'<button class="chip'+(cur===o[0]?' on':'')+'"'+(o[2]?' disabled':'')+' data-act="setting" data-p="'+path+'" data-v="'+o[0]+'">'+o[1]+(o[2]?' (soon)':'')+'</button>').join('')+'</div>'+(note?'<p class="hint">'+note+'</p>':'');
- return top('Settings',1)+'<h1>Settings</h1><div class="card">'+
+ return top('Settings',1)+'<h1>Settings</h1><div class="card"><h3 style="margin-top:0">Back up</h3><p class="muted small">Your profiles, saved dates and places are kept on this phone only. A phone reset, a new phone or clearing the browser wipes them. Email yourself a backup now and then.</p><button class="btn soft block" data-keepsafe></button></div><div class="card">'+
  grp('Appearance','theme',[['light','Light'],['dark','Dark'],['auto','Auto']],s.theme)+
  grp('Text size','size',[['normal','Normal'],['large','Large'],['xl','Extra large']],s.size)+
  grp('Reading style','style',[['short','Short'],['balanced','Balanced'],['detailed','Detailed']],s.style)+'</div>'+
