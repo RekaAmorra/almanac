@@ -647,12 +647,6 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
       <p class="note" data-i18n="week_note"></p>
     </section>
 
-    <details id="iching" class="card">
-<summary><span>易經 · I Ching<small id="yiSub"></small></span></summary>
-<p class="note" id="yiIntro"></p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0"><button class="btn" type="button" id="yiCast" style="background:var(--seal);color:white;min-height:44px"></button><button class="btn" type="button" id="yiClear"></button></div>
-<div id="yiRead" aria-live="polite"></div>
-</details>
     <details id="more" class="card">
       <summary><span><span data-i18n="more_title"></span><small data-i18n="more_sub"></small></span></summary>
 
@@ -1734,46 +1728,10 @@ function route(){
   const sup = location.hash === "#support";
   $("pageMain").hidden = sup;
   $("pageSupport").hidden = !sup;
-  if(location.hash==="#iching"){const panel=$("iching");panel.open=true;panel.scrollIntoView();}else window.scrollTo(0,0);
+  window.scrollTo(0,0);
 }
 
 document.addEventListener("DOMContentLoaded", init);
-</script>
-<script>
-(()=>{
-const el=id=>document.getElementById('yi'+id);
-const words={
-en:'Book of Changes|Hold a question in mind. Each tap tosses three coins six times, building the figure from the bottom up. Use this for reflection, not prediction.|Cast coins|Clear|Primary|Relating|Changing lines from the bottom|No changing lines|Earth Thunder Water Lake Mountain Fire Wind Heaven|over|What can you learn from|Where could you make room for',
-id:'Kitab Perubahan|Pikirkan satu pertanyaan. Setiap ketukan melempar tiga koin enam kali, membentuk heksagram dari bawah. Gunakan untuk refleksi, bukan ramalan.|Lempar koin|Hapus|Awal|Perubahan|Garis berubah dari bawah|Tidak ada garis berubah|Bumi Guntur Air Danau Gunung Api Angin Langit|di atas|Apa yang bisa Anda pelajari dari|Di mana Anda bisa memberi ruang untuk',
-zh:'易经 · 三枚钱币起卦|心中默想一个问题。点击一次，模拟投掷三枚钱币六次，从下往上成卦。供反思之用，不作预测。|起卦|清除|本卦|之卦|动爻（从下往上）|无动爻|地 雷 水 泽 山 火 风 天|上，下为|你能从中学到什么？|你可以为哪些变化留出空间？',
-ja:'易経 · 三枚の硬貨|問いを一つ心に浮かべてください。一度押すと硬貨三枚を六回投げ、下から卦を作ります。予言ではなく、振り返りにお使いください。|卦を立てる|消去|本卦|之卦|変爻（下から）|変爻なし|地 雷 水 沢 山 火 風 天|が上、下は|ここから何を学べますか？|どんな変化を受け入れられますか？'
-};
-const king=[2,24,7,19,15,36,46,11,16,51,40,54,62,55,32,34,8,3,29,60,39,63,48,5,45,17,47,58,31,49,28,43,23,27,4,41,52,22,18,26,35,21,64,38,56,30,50,14,20,42,59,61,53,37,57,9,12,25,6,10,33,13,44,1];
-const names='乾 坤 屯 蒙 需 訟 師 比 小畜 履 泰 否 同人 大有 謙 豫 隨 蠱 臨 觀 噬嗑 賁 剝 復 無妄 大畜 頤 大過 坎 離 咸 恆 遯 大壯 晉 明夷 家人 睽 蹇 解 損 益 夬 姤 萃 升 困 井 革 鼎 震 艮 漸 歸妹 豐 旅 巽 兌 渙 節 中孚 小過 既濟 未濟'.split(' ');
-const themes={
-en:'initiative receptivity early-difficulty inexperience waiting conflict discipline solidarity restraint conduct harmony stagnation fellowship abundance modesty enthusiasm adaptation repair approach contemplation decisiveness grace erosion return innocence self-mastery nourishment overload danger clarity influence endurance retreat strength progress adversity family differences obstacles release decrease increase breakthrough encounter gathering ascent exhaustion renewal revolution transformation shock stillness gradual-growth commitment plenty travel gentleness joy dispersal limits sincerity small-steps completion unfinished-work',
-id:'prakarsa keterbukaan kesulitan-awal kurangnya-pengalaman penantian konflik disiplin persatuan pengendalian-diri perilaku harmoni kebuntuan kebersamaan kelimpahan kerendahan-hati antusiasme penyesuaian perbaikan pendekatan perenungan ketegasan keanggunan pengikisan kepulangan ketulusan penguasaan-diri pemeliharaan beban-berlebih bahaya kejelasan pengaruh ketekunan mundur kekuatan kemajuan kesulitan keluarga perbedaan hambatan pelepasan pengurangan pertambahan terobosan pertemuan perkumpulan pendakian kelelahan pembaruan revolusi transformasi guncangan ketenangan pertumbuhan-bertahap komitmen kemakmuran perjalanan kelembutan kegembiraan penyebaran batas kejujuran langkah-kecil penyelesaian pekerjaan-yang-belum-selesai'
-};
-let lines=[];
-function draw(){
-const lang=state.lang,w=words[lang].split('|'),tri=w[8].split(' ');
-['Sub','Intro','Cast','Clear'].forEach((k,i)=>el(k).textContent=w[i]);
-el('Clear').hidden=!lines.length;
-if(!lines.length){el('Read').textContent='';return}
-const changes=lines.flatMap((v,i)=>v===6||v===9?[i+1]:[]);
-function figure(second){
-const bits=lines.map((v,i)=>(v%2)^Number(second&&changes.includes(i+1)));
-const code=bits.reduce((n,b,i)=>n+(b<<i),0),n=king[code];
-const theme=themes[lang]?.split(' ')[n-1].replaceAll('-',' ');
-const bars=bits.map((b,i)=>'<div style="height:7px;margin:5px auto;width:82px;background:'+(b?'currentColor':'linear-gradient(to right,currentColor 43%,transparent 43% 57%,currentColor 57%)')+';color:'+(!second&&changes.includes(i+1)?'var(--seal)':'var(--ink)')+'"></div>').reverse().join('');
-return '<div style="flex:1 1 125px;text-align:center;padding:12px 5px;background:var(--hover);border-radius:12px"><small>'+w[second?5:4]+'</small><div aria-hidden="true" style="margin:14px auto">'+bars+'</div><b>'+n+' · '+names[n-1]+'</b><div class="note">'+tri[code>>3]+' '+w[9]+' '+tri[code&7]+'</div><p style="font-size:14px">'+w[second?11:10]+(theme?' '+theme+'?':'')+'</p></div>'
-}
-el('Read').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:10px">'+figure(false)+(changes.length?figure(true):'')+'</div><p class="note">'+(changes.length?w[6]+' · '+changes.join(', '):w[7])+'</p>';
-}
-el('Cast').onclick=()=>{lines=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>6+(x&1)+((x>>1)&1)+((x>>2)&1));draw()};
-el('Clear').onclick=()=>{lines=[];draw();el('Cast').focus()};
-document.addEventListener('DOMContentLoaded',()=>{draw();document.getElementById('lang').addEventListener('change',draw)});
-})();
 </script>
 </body>
 </html>
